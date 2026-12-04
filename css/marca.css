@@ -1,0 +1,8 @@
+/* Deamlow Sites · marca del encabezado: "Sites" en color y subrayado, como la palabra del titular.
+   Solo el encabezado (.site-header); no toca la portada animada. */
+.site-header .dl-brand-tag{display:inline-block;position:relative;padding:0 .04em;border:0;border-radius:0;font-family:var(--font-head);font-size:24px;font-weight:600;letter-spacing:-.03em;text-transform:none;line-height:1;color:#38BDF8}
+.site-header .dl-brand-tag::after{content:"";position:absolute;left:-4%;width:108%;bottom:-.26em;height:.36em;z-index:-1;pointer-events:none;background-color:#5B8CFF;-webkit-mask:url(/img/subrayado.svg?v=2) no-repeat center/100% 100%;mask:url(/img/subrayado.svg?v=2) no-repeat center/100% 100%;animation:dl-sites-rise .6s cubic-bezier(.2,.8,.2,1) .3s both}
+.site-header .dl-brand{position:relative;z-index:0;gap:7px}
+@keyframes dl-sites-rise{from{transform:translateY(.45em);opacity:0}to{transform:translateY(0);opacity:1}}
+@media (max-width:640px){.site-header .dl-brand-tag{display:inline-block;font-size:20px}}
+@media (prefers-reduced-motion:reduce){.site-header .dl-brand-tag::after{animation:none}}

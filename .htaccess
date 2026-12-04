@@ -1,0 +1,32 @@
+# Deamlow Sites: sitio estático. Cabeceras de seguridad (misma política que Deamlow Security).
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Servir solo como sites.deamlow.com (ajustar si el alojamiento usa otra carpeta)
+RewriteCond %{HTTP_HOST} !^sites\.deamlow\.com$ [NC]
+RewriteRule ^ https://sites.deamlow.com/ [L,R=301]
+# Forzar HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
